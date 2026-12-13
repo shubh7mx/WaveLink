@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="680" viewBox="0 0 1600 680" role="img" aria-labelledby="title desc">
+  <title id="title">WaveLink transmit and receive pipeline</title>
+  <desc id="desc">The sender builds a CRC-protected frame, modulates it as a chirp and MFSK tones, then the receiver synchronizes and validates the frame before displaying the payload.</desc>
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#edf7f4"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset=".5" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0f172a" flood-opacity=".09"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="680" rx="28" fill="url(#canvas)"/>
+  <rect x="1" y="1" width="1598" height="678" rx="27" fill="none" stroke="#cbd5e1"/>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="72" y="75" fill="#0f172a" font-size="14" font-weight="800" letter-spacing="2.8">WAVELINK / SIGNAL PATH</text>
+    <text x="72" y="112" fill="#64748b" font-size="18">One browser sends over air. Another browser listens, synchronizes, and verifies.</text>
+
+    <g transform="translate(72 166)" filter="url(#shadow)">
+      <rect width="400" height="320" rx="24" fill="#fff" stroke="#dbe4f0"/>
+      <rect x="24" y="24" width="98" height="32" rx="16" fill="#ecfdf5"/>
+      <text x="42" y="45" fill="#047857" font-size="12" font-weight="800" letter-spacing="1.5">SENDER</text>
+      <text x="24" y="94" fill="#0f172a" font-size="27" font-weight="800">Compose + protect</text>
+
+      <g transform="translate(24 126)">
+        <circle cx="16" cy="16" r="16" fill="#e0f2fe"/><text x="16" y="21" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="800">1</text>
+        <text x="46" y="22" fill="#334155" font-size="17">Encode payload + sequence</text>
+        <circle cx="16" cy="64" r="16" fill="#e0f2fe"/><text x="16" y="69" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="800">2</text>
+        <text x="46" y="70" fill="#334155" font-size="17">Append CCITT-FALSE CRC-16</text>
+        <circle cx="16" cy="112" r="16" fill="#e0f2fe"/><text x="16" y="117" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="800">3</text>
+        <text x="46" y="118" fill="#334155" font-size="17">Add 200 ms chirp preamble</text>
+        <circle cx="16" cy="160" r="16" fill="#e0f2fe"/><text x="16" y="165" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="800">4</text>
+        <text x="46" y="166" fill="#334155" font-size="17">Map nibbles to 16 MFSK tones</text>
+      </g>
+    </g>
+
+    <g transform="translate(546 166)" filter="url(#shadow)">
+      <rect width="508" height="320" rx="24" fill="#0b1728" stroke="#1e3a5f"/>
+      <text x="28" y="47" fill="#93c5fd" font-size="12" font-weight="800" letter-spacing="1.6">ACOUSTIC CHANNEL</text>
+      <text x="28" y="84" fill="#f8fafc" font-size="25" font-weight="750">Speaker → air → microphone</text>
+      <path d="M32 207 C82 118 132 282 182 194 S282 120 332 204 S432 274 476 196" fill="none" stroke="url(#accent)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M32 227 C82 138 132 302 182 214 S282 140 332 224 S432 294 476 216" fill="none" stroke="#38bdf8" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>
+      <g font-family="Courier New, monospace" fill="#cbd5e1">
+        <text x="28" y="278" font-size="14">48 kHz</text>
+        <text x="199" y="278" font-size="14">50 ms symbols</text>
+        <text x="396" y="278" font-size="14">250 Hz Δf</text>
+      </g>
+    </g>
+
+    <g transform="translate(1128 166)" filter="url(#shadow)">
+      <rect width="400" height="320" rx="24" fill="#fff" stroke="#dbe4f0"/>
+      <rect x="24" y="24" width="106" height="32" rx="16" fill="#f5f3ff"/>
+      <text x="43" y="45" fill="#6d28d9" font-size="12" font-weight="800" letter-spacing="1.5">RECEIVER</text>
+      <text x="24" y="94" fill="#0f172a" font-size="27" font-weight="800">Sync + recover</text>
+
+      <g transform="translate(24 126)">
+        <circle cx="16" cy="16" r="16" fill="#f3e8ff"/><text x="16" y="21" text-anchor="middle" fill="#7e22ce" font-size="13" font-weight="800">1</text>
+        <text x="46" y="22" fill="#334155" font-size="17">FFT cross-correlate chirp</text>
+        <circle cx="16" cy="64" r="16" fill="#f3e8ff"/><text x="16" y="69" text-anchor="middle" fill="#7e22ce" font-size="13" font-weight="800">2</text>
+        <text x="46" y="70" fill="#334155" font-size="17">Goertzel-rank 16 tone bins</text>
+        <circle cx="16" cy="112" r="16" fill="#f3e8ff"/><text x="16" y="117" text-anchor="middle" fill="#7e22ce" font-size="13" font-weight="800">3</text>
+        <text x="46" y="118" fill="#334155" font-size="17">Majority-vote 3× FEC copies</text>
+        <circle cx="16" cy="160" r="16" fill="#f3e8ff"/><text x="16" y="165" text-anchor="middle" fill="#7e22ce" font-size="13" font-weight="800">4</text>
+        <text x="46" y="166" fill="#334155" font-size="17">Validate CRC + deliver payload</text>
+      </g>
+    </g>
+
+    <path d="M472 326 L546 326" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M532 316 L546 326 L532 336" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1054 326 L1128 326" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1114 316 L1128 326 L1114 336" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="72" y="550" fill="#0f172a" font-size="13" font-weight="800" letter-spacing="1.8">FRAME ON THE WIRE</text>
+    <g transform="translate(72 572)" font-family="Courier New, monospace" font-size="15" font-weight="700">
+      <rect width="146" height="54" rx="10" fill="#dff7ef" stroke="#99f6e4"/><text x="20" y="33" fill="#0f766e">A5 5A</text>
+      <rect x="154" width="118" height="54" rx="10" fill="#e8f1ff" stroke="#bfdbfe"/><text x="176" y="33" fill="#1d4ed8">SEQ</text>
+      <rect x="280" width="118" height="54" rx="10" fill="#e8f1ff" stroke="#bfdbfe"/><text x="301" y="33" fill="#1d4ed8">LEN</text>
+      <rect x="406" width="510" height="54" rx="10" fill="#f4f0ff" stroke="#ddd6fe"/><text x="601" y="33" text-anchor="middle" fill="#6d28d9">PAYLOAD · 0–64 BYTES</text>
+      <rect x="924" width="152" height="54" rx="10" fill="#fff4e5" stroke="#fed7aa"/><text x="966" y="33" fill="#c2410c">CRC-16</text>
+    </g>
+    <text x="72" y="655" fill="#64748b" font-size="14">Default app path: direct one-way transmission. The protocol also includes an optional ACK/ARQ mode for future bidirectional use.</text>
+  </g>
+</svg>

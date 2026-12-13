@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+  <title id="title">WaveLink acoustic data link</title>
+  <desc id="desc">WaveLink sends bytes between browser devices using sound, from microphone to speaker.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset=".55" stop-color="#0b1f32"/>
+      <stop offset="1" stop-color="#0c2b35"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#48e6b2"/>
+      <stop offset=".5" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#8ecae6" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="520" rx="0" fill="url(#bg)"/>
+  <rect width="1600" height="520" fill="url(#grid)"/>
+  <circle cx="1260" cy="160" r="350" fill="url(#glow)"/>
+
+  <g transform="translate(82 72)">
+    <rect width="330" height="38" rx="19" fill="#0f3342" stroke="#2dd4bf" stroke-opacity=".32"/>
+    <circle cx="22" cy="19" r="5" fill="#5eead4"/>
+    <text x="39" y="25" fill="#baf7e9" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2">BROWSER-NATIVE ACOUSTIC LINK</text>
+
+    <text y="125" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="92" font-weight="800" letter-spacing="-4">WaveLink</text>
+    <text y="174" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="500">Send bytes with sound.</text>
+    <text y="219" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="18">Speaker → microphone transport for two browser tabs or devices.</text>
+    <text y="246" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="18">Chirp sync, MFSK tones, repetition coding, and CRC-16 validation.</text>
+
+    <g transform="translate(0 302)" font-family="Segoe UI, Arial, sans-serif">
+      <g>
+        <rect width="150" height="58" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".1"/>
+        <text x="18" y="24" fill="#5eead4" font-size="12" font-weight="700" letter-spacing="1.2">SYMBOLS</text>
+        <text x="18" y="46" fill="#f8fafc" font-size="18" font-weight="700">16 tones</text>
+      </g>
+      <g transform="translate(166)">
+        <rect width="150" height="58" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".1"/>
+        <text x="18" y="24" fill="#93c5fd" font-size="12" font-weight="700" letter-spacing="1.2">CHANNEL</text>
+        <text x="18" y="46" fill="#f8fafc" font-size="18" font-weight="700">48 kHz</text>
+      </g>
+      <g transform="translate(332)">
+        <rect width="150" height="58" rx="14" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".1"/>
+        <text x="18" y="24" fill="#c4b5fd" font-size="12" font-weight="700" letter-spacing="1.2">CHECKSUM</text>
+        <text x="18" y="46" fill="#f8fafc" font-size="18" font-weight="700">CRC-16</text>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(780 0)">
+    <g opacity=".18" filter="url(#softGlow)">
+      <path d="M0 265 C90 170 150 350 250 255 S410 170 510 255 S660 350 760 255" fill="none" stroke="url(#wave)" stroke-width="22"/>
+    </g>
+    <path d="M0 265 C90 170 150 350 250 255 S410 170 510 255 S660 350 760 255" fill="none" stroke="url(#wave)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M0 300 C95 360 165 220 260 300 S430 370 535 295 S660 230 760 300" fill="none" stroke="#60a5fa" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+
+    <g font-family="Courier New, monospace" fill="#dbeafe" opacity=".9">
+      <rect x="300" y="86" width="270" height="44" rx="12" fill="#0b2030" stroke="#38bdf8" stroke-opacity=".28"/>
+      <text x="324" y="114" font-size="15">A5 5A 19 0F … CRC</text>
+      <rect x="90" y="376" width="370" height="44" rx="12" fill="#0b2030" stroke="#2dd4bf" stroke-opacity=".25"/>
+      <text x="114" y="404" font-size="15">chirp → 16 tones → frame</text>
+    </g>
+
+    <g transform="translate(575 174)" fill="none" stroke="#5eead4" stroke-linecap="round">
+      <path d="M0 0 C44 0 44 86 88 86" stroke-width="6" opacity=".9"/>
+      <path d="M0 28 C28 28 28 78 56 78" stroke-width="2" opacity=".45"/>
+      <path d="M0 56 C18 56 18 70 36 70" stroke-width="2" opacity=".25"/>
+    </g>
+  </g>
+</svg>
